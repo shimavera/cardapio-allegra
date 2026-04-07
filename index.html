@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Allegra | Cardapio</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --navy: #0a2351;
+    --navy-light: #122d5e;
+    --navy-soft: #1a3a6e;
+    --accent: #c9a84c;
+    --accent-soft: #b8963f;
+    --white: #ffffff;
+    --cream: #f8f6f1;
+    --cream-warm: #f0ece3;
+    --gray-100: #e8e4dc;
+    --gray-200: #d0cbc1;
+    --gray-400: #9e978a;
+    --gray-600: #6b6560;
+    --radius: 14px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  .hero {
+    background: var(--navy);
+    padding: 1.5rem 1.25rem 1.4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  @media (min-width: 580px) { .hero { padding: 2rem 1.5rem 1.8rem; } }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 120%, rgba(201,168,76,.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-logo {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: .75rem;
+    border: 2px solid rgba(255,255,255,.15);
+    animation: fadeIn .6s ease;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.6rem, 5vw, 2.2rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.15;
+    letter-spacing: .02em;
+    margin-bottom: .25rem;
+    animation: fadeIn .6s ease .1s both;
+  }
+  .hero .subtitle {
+    font-size: .82rem;
+    color: rgba(255,255,255,.55);
+    font-weight: 400;
+    animation: fadeIn .6s ease .2s both;
+  }
+  .hero .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    margin-top: .75rem;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 100px;
+    padding: .3rem .9rem;
+    font-size: .7rem;
+    color: rgba(255,255,255,.6);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    font-weight: 600;
+    animation: fadeIn .6s ease .3s both;
+  }
+  .badge .dot {
+    width: 5px; height: 5px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(-8px)} to{opacity:1;transform:translateY(0)} }
+
+  /* ── SECTION ── */
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    padding: 1.5rem 1.25rem .75rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--gray-200), transparent);
+  }
+
+  /* ── FOOD CARDS ── */
+  .menu-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: .65rem;
+    padding: 0 .75rem 1rem;
+  }
+  @media (min-width: 580px) { .menu-grid { grid-template-columns: 1fr 1fr; gap: .75rem; padding: 0 1rem 1rem; } }
+  @media (min-width: 900px) { .menu-grid { grid-template-columns: 1fr 1fr 1fr; } }
+
+  .food-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1.5px solid var(--gray-100);
+    transition: all .25s ease;
+    animation: cardUp .5s ease both;
+    display: flex;
+    flex-direction: row;
+  }
+  @media (min-width: 580px) { .food-card { flex-direction: column; } }
+  .food-card:nth-child(1){animation-delay:.04s}
+  .food-card:nth-child(2){animation-delay:.08s}
+  .food-card:nth-child(3){animation-delay:.12s}
+  .food-card:nth-child(4){animation-delay:.16s}
+  .food-card:nth-child(5){animation-delay:.2s}
+  @keyframes cardUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+  .food-card:hover { border-color: var(--gray-200); box-shadow: 0 4px 20px rgba(10,35,81,.06); }
+  .food-card.selected {
+    border-color: var(--navy);
+    box-shadow: 0 4px 24px rgba(10,35,81,.1);
+  }
+
+  .card-img-area {
+    width: 110px;
+    min-height: 110px;
+    flex-shrink: 0;
+    background: var(--cream-warm);
+    position: relative;
+    overflow: hidden;
+  }
+  @media (min-width: 580px) {
+    .card-img-area { width: 100%; height: 150px; min-height: auto; }
+  }
+  .card-img-area img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .3s ease;
+  }
+  .food-card:hover .card-img-area img { transform: scale(1.04); }
+  .food-card.selected .card-img-area::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--navy);
+  }
+
+  .card-body {
+    padding: .75rem .9rem .8rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;
+    min-width: 0;
+  }
+  @media (min-width: 580px) { .card-body { padding: .9rem 1rem 1rem; } }
+  .card-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: .2rem;
+    line-height: 1.2;
+  }
+  @media (min-width: 580px) { .card-name { font-size: 1.05rem; } }
+  .card-desc {
+    font-size: .72rem;
+    color: var(--gray-600);
+    line-height: 1.4;
+    margin-bottom: .5rem;
+  }
+  .card-serves {
+    display: inline-block;
+    font-size: .6rem;
+    color: var(--gray-400);
+    background: var(--cream);
+    padding: .15rem .5rem;
+    border-radius: 100px;
+    margin-bottom: .5rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    font-weight: 600;
+    align-self: flex-start;
+  }
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  /* ── QTY ── */
+  .qty-controls {
+    display: flex;
+    align-items: center;
+    gap: .05rem;
+    background: var(--cream);
+    border-radius: 100px;
+    padding: .15rem;
+  }
+  .qty-btn {
+    width: 40px; height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--gray-400);
+    font-size: 1.15rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .2s;
+    -webkit-user-select: none; user-select: none;
+  }
+  .qty-btn:hover { background: var(--gray-100); color: var(--navy); }
+  .qty-btn:active { transform: scale(.88); }
+  .qty-btn.add-btn {
+    background: var(--navy);
+    color: var(--white);
+  }
+  .qty-btn.add-btn:hover { background: var(--navy-light); }
+  .qty-val {
+    min-width: 26px;
+    text-align: center;
+    font-size: .9rem;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  /* ── COMBO OPTIONS ── */
+  .combo-options {
+    display: none;
+    padding: 0 .9rem .8rem;
+    border-top: 1px solid var(--gray-100);
+    margin-top: -.2rem;
+  }
+  .food-card.selected .combo-options { display: block; }
+  @media (min-width: 580px) { .combo-options { padding: 0 1rem .9rem; } }
+  .combo-group {
+    margin-top: .6rem;
+  }
+  .combo-group-title {
+    font-size: .7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--navy);
+    margin-bottom: .35rem;
+  }
+  .combo-opts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .3rem;
+  }
+  .combo-opt {
+    padding: .35rem .7rem;
+    border: 1.5px solid var(--gray-100);
+    border-radius: 100px;
+    background: var(--white);
+    font-size: .72rem;
+    font-weight: 500;
+    color: var(--gray-600);
+    cursor: pointer;
+    transition: all .2s;
+    font-family: 'DM Sans', sans-serif;
+    -webkit-user-select: none; user-select: none;
+  }
+  .combo-opt:hover { border-color: var(--gray-200); }
+  .combo-opt.active {
+    border-color: var(--navy);
+    background: var(--navy);
+    color: var(--white);
+  }
+
+  /* ── DRINKS ── */
+  .drinks-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .5rem;
+    padding: 0 .75rem 1rem;
+  }
+  @media (min-width: 580px) { .drinks-grid { grid-template-columns: repeat(3,1fr); gap: .6rem; padding: 0 1rem 1rem; } }
+  @media (min-width: 900px) { .drinks-grid { grid-template-columns: repeat(3,1fr); } }
+
+  .drink-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background: var(--white);
+    border: 1.5px solid var(--gray-100);
+    border-radius: 12px;
+    padding: 1rem .75rem .85rem;
+    transition: all .2s;
+    animation: cardUp .5s ease both;
+  }
+  .drink-card:hover { border-color: var(--gray-200); }
+  .drink-card.selected { border-color: var(--navy); }
+  .drink-icon {
+    font-size: 1.6rem;
+    margin-bottom: .4rem;
+  }
+  .drink-name {
+    font-weight: 600;
+    font-size: .85rem;
+    color: var(--navy);
+    margin-bottom: .55rem;
+  }
+
+  /* ── ORDER PANEL ── */
+  .order-panel {
+    position: fixed;
+    bottom: 0;
+    left: 0; right: 0;
+    z-index: 100;
+    padding: .75rem;
+    background: linear-gradient(to top, var(--cream) 75%, transparent);
+    transform: translateY(100%);
+    transition: transform .4s cubic-bezier(.34,1.56,.64,1);
+  }
+  @media (min-width: 580px) { .order-panel { padding: 1rem; } }
+  .order-panel.visible { transform: translateY(0); }
+
+  .order-inner {
+    background: var(--navy);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    box-shadow: 0 -4px 30px rgba(10,35,81,.15);
+    color: var(--white);
+  }
+  .order-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: .85rem;
+    padding-bottom: .75rem;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+  }
+  .order-count {
+    font-size: .82rem;
+    color: rgba(255,255,255,.6);
+  }
+  .order-count strong {
+    color: var(--accent);
+    font-size: 1.1rem;
+  }
+  .order-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  .order-items-list {
+    list-style: none;
+    margin-bottom: 1rem;
+    max-height: 100px;
+    overflow-y: auto;
+  }
+  .order-items-list li {
+    display: flex;
+    justify-content: space-between;
+    font-size: .8rem;
+    padding: .25rem 0;
+    color: rgba(255,255,255,.7);
+    border-bottom: 1px solid rgba(255,255,255,.05);
+  }
+  .order-items-list li:last-child { border: none; }
+  .item-qty { color: var(--accent); font-weight: 600; margin-right: .25rem; }
+
+  .input-group { margin-bottom: .65rem; }
+  .input-group label {
+    display: block;
+    font-size: .7rem;
+    color: rgba(255,255,255,.45);
+    margin-bottom: .3rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+  }
+  .input-group .req { color: var(--accent); }
+  .input-group input,
+  .input-group textarea {
+    width: 100%;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 10px;
+    padding: .65rem .9rem;
+    font-size: .9rem;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    outline: none;
+    transition: border-color .2s;
+  }
+  .input-group input:focus,
+  .input-group textarea:focus { border-color: var(--accent); }
+  .input-group input::placeholder,
+  .input-group textarea::placeholder { color: rgba(255,255,255,.3); }
+  .input-group textarea { resize: none; height: 52px; }
+
+  .btn-send {
+    width: 100%;
+    padding: .9rem;
+    border: none;
+    border-radius: 10px;
+    background: var(--accent);
+    color: var(--navy);
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    transition: all .2s;
+  }
+  .btn-send:hover { background: var(--accent-soft); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(201,168,76,.3); }
+  .btn-send:active { transform: scale(.98); }
+  .btn-send:disabled { opacity: .35; cursor: not-allowed; transform: none; box-shadow: none; }
+  .btn-send svg { width: 18px; height: 18px; fill: currentColor; }
+
+  .btn-clear {
+    width: 100%;
+    padding: .55rem;
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 8px;
+    background: transparent;
+    color: rgba(255,255,255,.4);
+    font-size: .78rem;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    margin-top: .5rem;
+    transition: all .2s;
+  }
+  .btn-clear:hover { border-color: rgba(255,255,255,.3); color: rgba(255,255,255,.7); }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    top: 1.2rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(-80px);
+    background: var(--navy);
+    color: var(--white);
+    padding: .6rem 1.3rem;
+    border-radius: 100px;
+    font-size: .82rem;
+    font-weight: 600;
+    z-index: 999;
+    box-shadow: 0 4px 20px rgba(10,35,81,.25);
+    transition: transform .4s cubic-bezier(.34,1.56,.64,1);
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  .bottom-spacer { height: 260px; }
+
+  .footer-brand {
+    text-align: center;
+    padding: 1rem 1rem 1.5rem;
+    font-size: .65rem;
+    color: var(--gray-400);
+  }
+
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(10,35,81,.2); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<!-- HERO -->
+<header class="hero">
+  <img src="allegra-icon.jpg" alt="Allegra" class="hero-logo">
+  <h1>Nosso Cardapio</h1>
+  <p class="subtitle">Escolha um dos pratos abaixo para o seu pedido</p>
+  <div class="badge"><span class="dot"></span>Ripa na Brasa</div>
+</header>
+
+<!-- PRATOS -->
+<h2 class="section-title">&#127860; Pratos Principais</h2>
+
+<div class="menu-grid" id="menuGrid">
+
+  <div class="food-card" data-id="1">
+    <div class="card-img-area"><img src="parmediana%20de%20carne.jpg" alt="Parmegiana de Carne"></div>
+    <div class="card-body">
+      <div class="card-name">Parmegiana de Carne</div>
+      <div class="card-desc">Parmegiana de Carne, Arroz Branco e Batata Chips</div>
+      <div class="card-serves">Serve 1 pessoa</div>
+      <div class="card-footer">
+        <div class="qty-controls">
+          <button class="qty-btn" onclick="changeQty(1,-1)">&#8722;</button>
+          <span class="qty-val" id="qty-1">0</span>
+          <button class="qty-btn add-btn" onclick="changeQty(1,1)">&#43;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="food-card" data-id="2">
+    <div class="card-img-area"><img src="Nhoque%20de%20Batata%20a%20Bolonhesa.jpg" alt="Nhoque de Batata a Bolonhesa"></div>
+    <div class="card-body">
+      <div class="card-name">Nhoque de Batata a Bolonhesa</div>
+      <div class="card-desc">Nhoque de Batata a Bolonhesa com Sobrecoxa Inteira</div>
+      <div class="card-serves">Serve 1 pessoa</div>
+      <div class="card-footer">
+        <div class="qty-controls">
+          <button class="qty-btn" onclick="changeQty(2,-1)">&#8722;</button>
+          <span class="qty-val" id="qty-2">0</span>
+          <button class="qty-btn add-btn" onclick="changeQty(2,1)">&#43;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="food-card" data-id="3">
+    <div class="card-img-area"><img src="Milanesa%20de%20Carne.jpeg" alt="Milanesa de Carne"></div>
+    <div class="card-body">
+      <div class="card-name">Milanesa de Carne</div>
+      <div class="card-desc">Milanesa de Carne, Arroz Branco, Feijao e Polenta</div>
+      <div class="card-serves">Serve 1 pessoa</div>
+      <div class="card-footer">
+        <div class="qty-controls">
+          <button class="qty-btn" onclick="changeQty(3,-1)">&#8722;</button>
+          <span class="qty-val" id="qty-3">0</span>
+          <button class="qty-btn add-btn" onclick="changeQty(3,1)">&#43;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="food-card" data-id="4" data-combo="frango">
+    <div class="card-img-area"><img src="Milanesa%20de%20Frango.jpg" alt="Milanesa de Frango"></div>
+    <div class="card-body">
+      <div class="card-name">Milanesa de Frango</div>
+      <div class="card-desc">Milanesa de Frango, Arroz Branco, Feijao e Polenta</div>
+      <div class="card-serves">Serve 1 pessoa</div>
+      <div class="card-footer">
+        <div class="qty-controls">
+          <button class="qty-btn" onclick="changeQty(4,-1)">&#8722;</button>
+          <span class="qty-val" id="qty-4">0</span>
+          <button class="qty-btn add-btn" onclick="changeQty(4,1)">&#43;</button>
+        </div>
+      </div>
+      <div class="combo-options">
+        <div class="combo-group">
+          <div class="combo-group-title">Acompanhamento</div>
+          <div class="combo-opts" data-group="acomp4">
+            <button class="combo-opt" onclick="selectOpt(this,'acomp4')">Batata assada</button>
+            <button class="combo-opt" onclick="selectOpt(this,'acomp4')">Batata doce assada</button>
+            <button class="combo-opt" onclick="selectOpt(this,'acomp4')">Polenta frita</button>
+            <button class="combo-opt" onclick="selectOpt(this,'acomp4')">Pure de batata</button>
+            <button class="combo-opt" onclick="selectOpt(this,'acomp4')">Legumes</button>
+            <button class="combo-opt" onclick="selectOpt(this,'acomp4')">Mandioca Cozida</button>
+          </div>
+        </div>
+        <div class="combo-group">
+          <div class="combo-group-title">Feijao</div>
+          <div class="combo-opts" data-group="feijao4">
+            <button class="combo-opt" onclick="selectOpt(this,'feijao4')">Com Feijao Carioca</button>
+            <button class="combo-opt" onclick="selectOpt(this,'feijao4')">Sem Feijao</button>
+          </div>
+        </div>
+        <div class="combo-group">
+          <div class="combo-group-title">Sobremesa</div>
+          <div class="combo-opts" data-group="sobremesa4">
+            <button class="combo-opt" onclick="selectOpt(this,'sobremesa4')">Kit Festa</button>
+            <button class="combo-opt" onclick="selectOpt(this,'sobremesa4')">Pudim</button>
+            <button class="combo-opt" onclick="selectOpt(this,'sobremesa4')">Quindim</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="food-card" data-id="5" data-combo="true">
+    <div class="card-img-area"><img src="Milanesa%20de%20Frango.jpeg" alt="Combo File de Carne a Milanesa"></div>
+    <div class="card-body">
+      <div class="card-name">Combo File de Carne a Milanesa</div>
+      <div class="card-desc">File de Carne a Milanesa + Bebida + Sobremesa</div>
+      <div class="card-serves">Serve 1 pessoa</div>
+      <div class="card-footer">
+        <div class="qty-controls">
+          <button class="qty-btn" onclick="changeQty(5,-1)">&#8722;</button>
+          <span class="qty-val" id="qty-5">0</span>
+          <button class="qty-btn add-btn" onclick="changeQty(5,1)">&#43;</button>
+        </div>
+      </div>
+      <div class="combo-options">
+        <div class="combo-group">
+          <div class="combo-group-title">Acompanhamento</div>
+          <div class="combo-opts" data-group="acomp">
+            <button class="combo-opt" onclick="selectOpt(this,'acomp')">Batata assada</button>
+            <button class="combo-opt" onclick="selectOpt(this,'acomp')">Batata doce assada</button>
+            <button class="combo-opt" onclick="selectOpt(this,'acomp')">Polenta frita</button>
+            <button class="combo-opt" onclick="selectOpt(this,'acomp')">Pure de batata</button>
+            <button class="combo-opt" onclick="selectOpt(this,'acomp')">Legumes</button>
+            <button class="combo-opt" onclick="selectOpt(this,'acomp')">Mandioca Cozida</button>
+          </div>
+        </div>
+        <div class="combo-group">
+          <div class="combo-group-title">Feijao</div>
+          <div class="combo-opts" data-group="feijao">
+            <button class="combo-opt" onclick="selectOpt(this,'feijao')">Com Feijao Carioca</button>
+            <button class="combo-opt" onclick="selectOpt(this,'feijao')">Sem Feijao</button>
+          </div>
+        </div>
+        <div class="combo-group">
+          <div class="combo-group-title">Sobremesa</div>
+          <div class="combo-opts" data-group="sobremesa">
+            <button class="combo-opt" onclick="selectOpt(this,'sobremesa')">Kit Festa</button>
+            <button class="combo-opt" onclick="selectOpt(this,'sobremesa')">Pudim</button>
+            <button class="combo-opt" onclick="selectOpt(this,'sobremesa')">Quindim</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="food-card" data-id="6">
+    <div class="card-img-area"><img src="Strogonoff-de-Frango.jpg" alt="Estrogonofe de Frango"></div>
+    <div class="card-body">
+      <div class="card-name">Estrogonofe de Frango</div>
+      <div class="card-desc">Estrogonofe de Frango, Arroz Branco e Batata Palha</div>
+      <div class="card-serves">Serve 1 pessoa</div>
+      <div class="card-footer">
+        <div class="qty-controls">
+          <button class="qty-btn" onclick="changeQty(6,-1)">&#8722;</button>
+          <span class="qty-val" id="qty-6">0</span>
+          <button class="qty-btn add-btn" onclick="changeQty(6,1)">&#43;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="food-card" data-id="7">
+    <div class="card-img-area"><img src="Salada%20Ceasar%20Crocante.jpeg" alt="Salada Ceasar Crocante"></div>
+    <div class="card-body">
+      <div class="card-name">Salada Ceasar Crocante</div>
+      <div class="card-desc">Alface Americana, Peito de Frango a Milanesa, Parmesao, Tomate e Croutons</div>
+      <div class="card-serves">Serve 2 pessoas</div>
+      <div class="card-footer">
+        <div class="qty-controls">
+          <button class="qty-btn" onclick="changeQty(7,-1)">&#8722;</button>
+          <span class="qty-val" id="qty-7">0</span>
+          <button class="qty-btn add-btn" onclick="changeQty(7,1)">&#43;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- BEBIDAS -->
+<h2 class="section-title">&#129380; Bebidas</h2>
+
+<div class="drinks-grid" id="drinksGrid">
+  <div class="drink-card" data-id="10">
+    <div class="drink-icon">&#128167;</div>
+    <div class="drink-name">Agua Mineral</div>
+    <div class="qty-controls">
+      <button class="qty-btn" onclick="changeQty(10,-1)">&#8722;</button>
+      <span class="qty-val" id="qty-10">0</span>
+      <button class="qty-btn add-btn" onclick="changeQty(10,1)">&#43;</button>
+    </div>
+  </div>
+  <div class="drink-card" data-id="11">
+    <div class="drink-icon">&#127866;</div>
+    <div class="drink-name">Coca-Cola</div>
+    <div class="qty-controls">
+      <button class="qty-btn" onclick="changeQty(11,-1)">&#8722;</button>
+      <span class="qty-val" id="qty-11">0</span>
+      <button class="qty-btn add-btn" onclick="changeQty(11,1)">&#43;</button>
+    </div>
+  </div>
+  <div class="drink-card" data-id="14">
+    <div class="drink-icon">&#127866;</div>
+    <div class="drink-name">Guarana</div>
+    <div class="qty-controls">
+      <button class="qty-btn" onclick="changeQty(14,-1)">&#8722;</button>
+      <span class="qty-val" id="qty-14">0</span>
+      <button class="qty-btn add-btn" onclick="changeQty(14,1)">&#43;</button>
+    </div>
+  </div>
+  <div class="drink-card" data-id="15">
+    <div class="drink-icon">&#127866;</div>
+    <div class="drink-name">Fanta Laranja</div>
+    <div class="qty-controls">
+      <button class="qty-btn" onclick="changeQty(15,-1)">&#8722;</button>
+      <span class="qty-val" id="qty-15">0</span>
+      <button class="qty-btn add-btn" onclick="changeQty(15,1)">&#43;</button>
+    </div>
+  </div>
+  <div class="drink-card" data-id="12">
+    <div class="drink-icon">&#127863;</div>
+    <div class="drink-name">Suco Natural</div>
+    <div class="qty-controls">
+      <button class="qty-btn" onclick="changeQty(12,-1)">&#8722;</button>
+      <span class="qty-val" id="qty-12">0</span>
+      <button class="qty-btn add-btn" onclick="changeQty(12,1)">&#43;</button>
+    </div>
+  </div>
+  <div class="drink-card" data-id="13">
+    <div class="drink-icon">&#129381;</div>
+    <div class="drink-name">Agua de Coco</div>
+    <div class="qty-controls">
+      <button class="qty-btn" onclick="changeQty(13,-1)">&#8722;</button>
+      <span class="qty-val" id="qty-13">0</span>
+      <button class="qty-btn add-btn" onclick="changeQty(13,1)">&#43;</button>
+    </div>
+  </div>
+</div>
+
+<div class="bottom-spacer"></div>
+
+<!-- ORDER PANEL -->
+<div class="order-panel" id="orderPanel">
+  <div class="order-inner">
+    <div class="order-header">
+      <div class="order-label">Seu Pedido</div>
+      <div class="order-count"><strong id="totalItems">0</strong> itens</div>
+    </div>
+
+    <ul class="order-items-list" id="orderList"></ul>
+
+    <div class="input-group">
+      <label>Nome do Paciente <span class="req">*</span></label>
+      <input type="text" id="patientName" placeholder="Digite o nome do paciente" autocomplete="off">
+    </div>
+    <div class="input-group">
+      <label>Observacoes</label>
+      <textarea id="notes" placeholder="Alguma observacao? (opcional)"></textarea>
+    </div>
+
+    <button class="btn-send" id="btnSend" disabled onclick="sendOrder()">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.612.638l4.694-1.228A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.153 0-4.16-.614-5.863-1.676l-.246-.154-3.392.888.928-3.217-.17-.256A9.953 9.953 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+      Enviar Pedido via WhatsApp
+    </button>
+    <button class="btn-clear" onclick="clearOrder()">Limpar Pedido</button>
+  </div>
+</div>
+
+<footer class="footer-brand">Allegra Odontologia &bull; 2026</footer>
+
+<script>
+const order = {};
+const items = {
+  1:  { name: 'Parmegiana de Carne' },
+  2:  { name: 'Nhoque de Batata a Bolonhesa com Sobrecoxa' },
+  3:  { name: 'Milanesa de Carne' },
+  4:  { name: 'Milanesa de Frango', combo: 'frango' },
+  5:  { name: 'Combo File de Carne a Milanesa', combo: true },
+  6:  { name: 'Estrogonofe de Frango' },
+  7:  { name: 'Salada Ceasar Crocante' },
+  10: { name: 'Agua Mineral' },
+  11: { name: 'Coca-Cola' },
+  14: { name: 'Guarana' },
+  15: { name: 'Fanta Laranja' },
+  12: { name: 'Suco Natural' },
+  13: { name: 'Agua de Coco' },
+};
+
+const comboChoices = { acomp: '', feijao: '', sobremesa: '', acomp4: '', feijao4: '', sobremesa4: '' };
+
+function selectOpt(btn, group) {
+  const container = btn.closest('.combo-opts');
+  container.querySelectorAll('.combo-opt').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  comboChoices[group] = btn.textContent;
+  updatePanel();
+}
+
+function changeQty(id, delta) {
+  const cur = order[id] || 0;
+  const next = Math.max(0, Math.min(10, cur + delta));
+  if (next === 0) delete order[id]; else order[id] = next;
+  document.getElementById('qty-' + id).textContent = next;
+
+  const card = document.querySelector(`[data-id="${id}"]`);
+  if (card) card.classList.toggle('selected', next > 0);
+  if (delta > 0 && next === 1) showToast('Adicionado!');
+  updatePanel();
+}
+
+function updatePanel() {
+  const panel = document.getElementById('orderPanel');
+  const list = document.getElementById('orderList');
+  const totalEl = document.getElementById('totalItems');
+  const btn = document.getElementById('btnSend');
+
+  const ids = Object.keys(order);
+  let totalQty = 0;
+  let html = '';
+
+  ids.forEach(id => {
+    const qty = order[id];
+    totalQty += qty;
+    html += `<li><span><span class="item-qty">${qty}x</span> ${items[id].name}</span></li>`;
+  });
+
+  list.innerHTML = html;
+  totalEl.textContent = totalQty;
+  panel.classList.toggle('visible', totalQty > 0);
+
+  const name = document.getElementById('patientName').value.trim();
+  btn.disabled = totalQty === 0 || name.length === 0;
+}
+
+document.getElementById('patientName').addEventListener('input', updatePanel);
+
+function sendOrder() {
+  const name = document.getElementById('patientName').value.trim();
+  const notes = document.getElementById('notes').value.trim();
+  if (!name) { showToast('Preencha o nome do paciente!'); document.getElementById('patientName').focus(); return; }
+
+  const ids = Object.keys(order);
+  if (ids.length === 0) return;
+
+  let itemsText = '';
+  ids.forEach(id => {
+    itemsText += `  ${order[id]}x ${items[id].name}\n`;
+    if (items[id].combo) {
+      const suffix = items[id].combo === 'frango' ? '4' : '';
+      const a = comboChoices['acomp' + suffix];
+      const f = comboChoices['feijao' + suffix];
+      const s = comboChoices['sobremesa' + suffix];
+      if (a) itemsText += `     ↳ Acomp: ${a}\n`;
+      if (f) itemsText += `     ↳ ${f}\n`;
+      if (s) itemsText += `     ↳ Sobremesa: ${s}\n`;
+    }
+  });
+
+  let msg = `🍽️ *Novo Pedido - Allegra*\n\n`;
+  msg += `👤 *Paciente:* ${name}\n\n`;
+  msg += `📋 *Itens:*\n${itemsText}`;
+  if (notes) msg += `\n📝 *Obs:* ${notes}\n`;
+  msg += `\n⏰ ${new Date().toLocaleString('pt-BR')}`;
+
+  window.open(`https://wa.me/5511991526465?text=${encodeURIComponent(msg)}`, '_blank');
+  showToast('Pedido enviado!');
+  setTimeout(clearOrder, 1500);
+}
+
+function clearOrder() {
+  Object.keys(order).forEach(id => {
+    delete order[id];
+    document.getElementById('qty-' + id).textContent = '0';
+    const c = document.querySelector(`[data-id="${id}"]`);
+    if (c) c.classList.remove('selected');
+  });
+  document.getElementById('patientName').value = '';
+  document.getElementById('notes').value = '';
+  updatePanel();
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+</script>
+</body>
+</html>
